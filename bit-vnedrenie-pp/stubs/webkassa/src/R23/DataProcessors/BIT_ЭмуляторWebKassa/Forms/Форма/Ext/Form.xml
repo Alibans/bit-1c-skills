@@ -1,0 +1,279 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Эмулятор Webkassa: тестовая касса</v8:content>
+		</v8:item>
+	</Title>
+	<AutoTitle>false</AutoTitle>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="Настроить" id="1">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Настроить</CommandName>
+				<DefaultButton>true</DefaultButton>
+				<ExtendedTooltip name="НастроитьРасширеннаяПодсказка" id="2"/>
+			</Button>
+			<Button name="ВключитьЭмуляцию" id="3">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ВключитьЭмуляцию</CommandName>
+				<ExtendedTooltip name="ВключитьЭмуляциюРасширеннаяПодсказка" id="4"/>
+			</Button>
+			<Button name="ОтключитьЭмуляцию" id="5">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОтключитьЭмуляцию</CommandName>
+				<ExtendedTooltip name="ОтключитьЭмуляциюРасширеннаяПодсказка" id="6"/>
+			</Button>
+			<Button name="ОбновитьСтатус" id="7">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОбновитьСтатус</CommandName>
+				<ExtendedTooltip name="ОбновитьСтатусРасширеннаяПодсказка" id="8"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<LabelDecoration name="Пояснение" id="9">
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настраивает в этой базе кассу, работающую через встроенный эмулятор Webkassa: чеки, X/Z-отчёты и внесения/выплаты выполняются без обращения к сервису Webkassa и ОФД. Только для тестовых баз и моделей.</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="ПояснениеКонтекстноеМеню" id="10"/>
+			<ExtendedTooltip name="ПояснениеРасширеннаяПодсказка" id="11"/>
+		</LabelDecoration>
+		<UsualGroup name="ГруппаПараметры" id="12">
+			<Group>Vertical</Group>
+			<ExtendedTooltip name="ГруппаПараметрыРасширеннаяПодсказка" id="13"/>
+			<ChildItems>
+				<InputField name="Организация" id="14">
+					<DataPath>Организация</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Организация</v8:content>
+						</v8:item>
+					</Title>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="16"/>
+				</InputField>
+				<InputField name="Магазин" id="17">
+					<DataPath>Магазин</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Магазин</v8:content>
+						</v8:item>
+					</Title>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ContextMenu name="МагазинКонтекстноеМеню" id="18"/>
+					<ExtendedTooltip name="МагазинРасширеннаяПодсказка" id="19"/>
+				</InputField>
+				<InputField name="КассаККМ" id="20">
+					<DataPath>КассаККМ</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Касса ККМ</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Если не выбрана — берётся касса магазина или создаётся новая «Касса (эмулятор)»</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ContextMenu name="КассаККМКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="КассаККМРасширеннаяПодсказка" id="22"/>
+				</InputField>
+				<CheckBoxField name="ТерминалыБезОборудования" id="23">
+					<DataPath>ТерминалыБезОборудования</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Эквайринговые терминалы организации — без подключения оборудования</v8:content>
+						</v8:item>
+					</Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<TitleLocation>Right</TitleLocation>
+					<ContextMenu name="ТерминалыБезОборудованияКонтекстноеМеню" id="24"/>
+					<ExtendedTooltip name="ТерминалыБезОборудованияРасширеннаяПодсказка" id="25"/>
+				</CheckBoxField>
+				<CheckBoxField name="НастроитьРМК" id="26">
+					<DataPath>НастроитьРМК</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Привязать настройку РМК к этому компьютеру</v8:content>
+						</v8:item>
+					</Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<TitleLocation>Right</TitleLocation>
+					<ContextMenu name="НастроитьРМККонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="НастроитьРМКРасширеннаяПодсказка" id="28"/>
+				</CheckBoxField>
+				<CheckBoxField name="СделатьМеняКассиром" id="29">
+					<DataPath>СделатьМеняКассиром</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сделать текущего пользователя кассиром магазина (подразделение, физлицо, группа «Кассиры»)</v8:content>
+						</v8:item>
+					</Title>
+					<CheckBoxType>Auto</CheckBoxType>
+					<TitleLocation>Right</TitleLocation>
+					<ContextMenu name="СделатьМеняКассиромКонтекстноеМеню" id="30"/>
+					<ExtendedTooltip name="СделатьМеняКассиромРасширеннаяПодсказка" id="31"/>
+				</CheckBoxField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Статус" id="32">
+			<DataPath>Статус</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Результат</v8:content>
+				</v8:item>
+			</Title>
+			<ReadOnly>true</ReadOnly>
+			<TitleLocation>Top</TitleLocation>
+			<MultiLine>true</MultiLine>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Height>12</Height>
+			<ContextMenu name="СтатусКонтекстноеМеню" id="33"/>
+			<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="34"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="35">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.BIT_ЭмуляторWebKassa</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="Организация" id="36">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Организация</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Организации</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Магазин" id="37">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Магазин</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Магазины</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="КассаККМ" id="38">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Касса ККМ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.КассыККМ</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТерминалыБезОборудования" id="39">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Терминалы без оборудования</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="НастроитьРМК" id="40">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настроить РМК</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="СделатьМеняКассиром" id="41">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сделать меня кассиром</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Статус" id="42">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Настроить" id="43">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Настроить тестовую кассу</v8:content>
+				</v8:item>
+			</Title>
+			<Action>Настроить</Action>
+		</Command>
+		<Command name="ВключитьЭмуляцию" id="44">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Включить эмуляцию</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ВключитьЭмуляцию</Action>
+		</Command>
+		<Command name="ОтключитьЭмуляцию" id="45">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отключить эмуляцию (вернуть адрес Webkassa)</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ОтключитьЭмуляцию</Action>
+		</Command>
+		<Command name="ОбновитьСтатус" id="46">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ОбновитьСтатус</Action>
+		</Command>
+	</Commands>
+</Form>
