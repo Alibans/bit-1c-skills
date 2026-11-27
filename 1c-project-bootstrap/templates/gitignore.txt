@@ -1,0 +1,9 @@
+# Секреты и личные настройки: никогда не коммитить
+.claude/.secrets/
+.claude/settings.local.json
+.v8-project.json
+
+# Рабочие файлы
+*.log
+work/
+scratch/
