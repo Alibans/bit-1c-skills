@@ -151,6 +151,8 @@ function Invoke-Code($Key, $CodeFile, $OutFile, $Params, $TimeoutSec) {
     $a = 'ENTERPRISE /S "' + $Server + '\' + $b.infobase + '"'
     $tail = ' /Execute "' + $Epf + '" /C "' + $job + '" /DisableStartupDialogs /DisableStartupMessages /Out "' + $job + '.log"'
     $auth = if ($b.user) { ' /N "' + $b.user + '" /P "' + $b.password + '"' } else { '' }
+    # У пользователя с защитой от опасных действий /Execute внешней обработки молча не выполняется (висит) — снимаем защиту на сеанс
+    if ($auth) { $auth += ' /DisableUnsafeActionProtection ".*"' }
     $p = Start-Process (Join-Path $PlatformBin '1cv8c.exe') -ArgumentList ($a + $auth + $tail) -PassThru
     # Пользователь задан в конфиге, а в базе пользователей ещё нет (их создаёт сценарий основы) — повтор без /N
     if ($auth -and $p.WaitForExit($TimeoutSec * 1000) -and -not (Test-Path $OutFile) -and (Test-Path "$job.log") -and
