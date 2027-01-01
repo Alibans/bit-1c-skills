@@ -51,7 +51,7 @@
 			</UsePurposes>
 			<ScriptVariant>Russian</ScriptVariant>
 			<DefaultRoles>
-				<xr:Item xsi:type="xr:MDObjectRef">Role.БИТ_ОсновнаяРоль__КОРОТКОЕ__</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Role.__РОЛЬ__</xr:Item>
 			</DefaultRoles>
 			<Vendor>Первый БИТ</Vendor>
 			<Version>__ВЕРСИЯ__</Version>
@@ -68,7 +68,7 @@
 			<Language>Русский</Language>
 			<Subsystem>__РАЗДЕЛ__</Subsystem>
 			<CommonPicture>Руководителю</CommonPicture>
-			<Role>БИТ_ОсновнаяРоль__КОРОТКОЕ__</Role>
+			<Role>__РОЛЬ__</Role>
 			<CommonTemplate>__ИМЯ___ОписаниеВозможностей</CommonTemplate>
 			<CommonCommand>__ИМЯ___ЛичныйКабинет</CommonCommand>
 			<CommonCommand>__ИМЯ___Возможности</CommonCommand>

@@ -4,7 +4,7 @@
 # Все внутренние имена получают имя расширения, поэтому разные расширения БИТ ставятся в одну базу.
 #
 # Запуск: powershell.exe -NoProfile -ExecutionPolicy Bypass -File new-extension.ps1 `
-#           -Name БИТ_КонтрольЦен -Synonym "БИТ: Контроль цен" -OutDir C:\...\src\БИТ_КонтрольЦен [-Version 1.0.0.1] `
+#           -Name БИТ_КонтрольЦен -Synonym "БИТ: Контроль цен" -OutDir C:\...\src\БИТ_КонтрольЦен [-Version 1.0.0.1] [-ManualRole] `
 #           -Section Продажа
 param(
 	[Parameter(Mandatory = $true)][string]$Name,
@@ -12,7 +12,9 @@ param(
 	[Parameter(Mandatory = $true)][string]$OutDir,
 	[string]$Version = '1.0.0.1',
 	# Типовой раздел Бухгалтерии для Казахстана, в котором появится блок решения
-	[Parameter(Mandatory = $true)][string]$Section
+	[Parameter(Mandatory = $true)][string]$Section,
+	# Роль выдаёт администратор (зарплата, кадры, деньги, ключи сервисов); без ключа БСП выдаёт её всем сама
+	[switch]$ManualRole
 )
 $ErrorActionPreference = 'Stop'
 if ($Name -notmatch '^БИТ_[А-ЯЁа-яёA-Za-z0-9]+$') { throw "Имя должно быть вида БИТ_<Имя> без пробелов и подчёркиваний после префикса: $Name" }
@@ -40,8 +42,9 @@ $sectionIds = @{
 if (-not $sectionIds.ContainsKey($Section)) { throw "Нет такого типового раздела: $Section. Есть: $(($sectionIds.Keys | Sort-Object) -join ', ')" }
 
 $short = $Name.Substring(4)
+$role = if ($ManualRole) { "БИТ_ОсновнаяРоль$short" } else { "${Name}_ОбщиеПрава" }
 $skeleton = Join-Path (Split-Path $PSScriptRoot) 'assets\skeleton'
-$map = [ordered]@{ '__ИМЯ__' = $Name; '__КОРОТКОЕ__' = $short; '__СИНОНИМ__' = $Synonym; '__ВЕРСИЯ__' = $Version; '__НАЗВАНИЕ__' = $Synonym.Substring(5); '__РАЗДЕЛ_ИД__' = $sectionIds[$Section]; '__РАЗДЕЛ__' = $Section }
+$map = [ordered]@{ '__ИМЯ__' = $Name; '__КОРОТКОЕ__' = $short; '__РОЛЬ__' = $role; '__СИНОНИМ__' = $Synonym; '__ВЕРСИЯ__' = $Version; '__НАЗВАНИЕ__' = $Synonym.Substring(5); '__РАЗДЕЛ_ИД__' = $sectionIds[$Section]; '__РАЗДЕЛ__' = $Section }
 function Expand([string]$s) { foreach ($k in $map.Keys) { $s = $s.Replace($k, $map[$k]) }; $s }
 
 New-Item -ItemType Directory -Force $OutDir | Out-Null
@@ -72,4 +75,4 @@ foreach ($f in Get-ChildItem $skeleton -Recurse -File) {
 	[IO.File]::WriteAllText($target, $text, [Text.UTF8Encoding]::new($bom))
 }
 "[OK] $Name ($Synonym, $Version) -> $OutDir"
-"     роль: БИТ_ОсновнаяРоль$short; блок в разделе ${Section}: ${Name}_ПервыйБИТ; новых идентификаторов: $($newIds.Count)"
+"     роль: $role; блок в разделе ${Section}: ${Name}_ПервыйБИТ; новых идентификаторов: $($newIds.Count)"
